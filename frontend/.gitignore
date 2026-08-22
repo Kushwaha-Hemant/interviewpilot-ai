@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ...but the checked-in template must not be swallowed by the rule above.
+!.env.local.example
 
 # vercel
 .vercel
