@@ -49,7 +49,9 @@ function InterviewRoom({ interviewId }: { interviewId: string }) {
   } = useInterviewSocket(interviewId);
 
   const [answer, setAnswer] = useState("");
-  const [askedAt, setAskedAt] = useState<number | null>(null);
+  // Read only when an answer is submitted, never rendered — a ref avoids a
+  // re-render on every new question.
+  const askedAtRef = useRef<number | null>(null);
   const [generatingReport, setGeneratingReport] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLTextAreaElement>(null);
@@ -80,7 +82,7 @@ function InterviewRoom({ interviewId }: { interviewId: string }) {
   // Start the clock and focus the box when a fresh question lands.
   useEffect(() => {
     if (currentTurn) {
-      setAskedAt(Date.now());
+      askedAtRef.current = Date.now();
       boxRef.current?.focus();
     }
   }, [currentTurn]);
@@ -88,6 +90,7 @@ function InterviewRoom({ interviewId }: { interviewId: string }) {
   function submit() {
     const text = answer.trim();
     if (!text || !currentTurn) return;
+    const askedAt = askedAtRef.current;
     sendAnswer(text, askedAt ? (Date.now() - askedAt) / 1000 : undefined);
     setAnswer("");
   }

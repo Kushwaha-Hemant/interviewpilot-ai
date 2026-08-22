@@ -47,14 +47,15 @@ function wsUrl(interviewId: string, token: string): string {
 
 export function useInterviewSocket(interviewId: string) {
   const [state, setState] = useState<State>(INITIAL);
+  // Read once on the first client render. getToken() is SSR-safe (returns null
+  // on the server), so this cannot cause a hydration mismatch. Holding it here
+  // lets the signed-out case be derived at render time rather than pushed into
+  // state from inside an effect.
+  const [token] = useState<string | null>(() => getToken());
   const socketRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {
-    const token = getToken();
-    if (!token) {
-      setState((s) => ({ ...s, status: "error", error: "You are not signed in." }));
-      return;
-    }
+    if (!token) return;
 
     // React StrictMode mounts effects twice in development. Do NOT guard with a ref —
     // the cleanup from the first run would close the only socket and the guard would
@@ -100,7 +101,7 @@ export function useInterviewSocket(interviewId: string) {
       window.clearInterval(heartbeat);
       if (socket.readyState === WebSocket.OPEN) socket.close();
     };
-  }, [interviewId]);
+  }, [interviewId, token]);
 
   const send = useCallback((frame: ClientFrame) => {
     const socket = socketRef.current;
@@ -123,6 +124,16 @@ export function useInterviewSocket(interviewId: string) {
   );
 
   const finish = useCallback(() => send({ type: "finish" }), [send]);
+
+  if (!token) {
+    return {
+      ...state,
+      status: "error" as const,
+      error: "You are not signed in.",
+      sendAnswer,
+      finish,
+    };
+  }
 
   return { ...state, sendAnswer, finish };
 }
