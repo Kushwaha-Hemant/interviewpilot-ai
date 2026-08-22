@@ -39,7 +39,6 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+psycopg://interviewpilot:interviewpilot@localhost:5433/interviewpilot"
     )
-    redis_url: str = "redis://localhost:6380/0"
 
     # ---- AI ----
     ai_provider: str = "auto"  # auto | openai | mock
