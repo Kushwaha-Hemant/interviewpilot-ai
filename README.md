@@ -1,5 +1,8 @@
 # InterviewPilot AI
 
+[![CI](https://github.com/Kushwaha-Hemant/Interviewpilot_AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushwaha-Hemant/Interviewpilot_AI/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 An AI-powered mock interview platform. Upload your resume and the job description, and it
 runs an **adaptive** interview — evaluating every answer, then deciding whether to probe
 deeper, offer a hint, or move on — and finishes with a scored report and a learning plan.
