@@ -11,7 +11,7 @@ question → answer → evaluation → decision → { follow-up | hint | next | 
 ```
 
 **Stack** — Next.js 16 (App Router, TypeScript, Tailwind v4) · FastAPI · SQLAlchemy ·
-PostgreSQL · Redis · WebSockets · OpenAI Responses API with Structured Outputs.
+PostgreSQL · WebSockets · OpenAI Responses API with Structured Outputs.
 
 ![Landing page](docs/screenshots/01-landing.png)
 
@@ -90,7 +90,7 @@ Prerequisites: **Docker**, **Python 3.11+**, **Node 20+**.
 
 ```bash
 # 1. infrastructure
-docker compose up -d                 # Postgres on :5433, Redis on :6380
+docker compose up -d                 # Postgres on :5433
 
 # 2. backend
 cd backend
@@ -186,7 +186,7 @@ Auth   Interview Engine  Evaluation   Reports    Ingestion
                 ├── OpenAIProvider (Responses API, structured outputs, streaming)
                 └── MockProvider   (deterministic, no key required)
                      │
-              PostgreSQL + Redis
+              PostgreSQL
 ```
 
 ### Backend layout
@@ -284,10 +284,8 @@ Frontend: `NEXT_PUBLIC_API_URL` in `frontend/.env.local`.
   call, which must complete before it can be validated — the WebSocket then relays the
   finished line in chunks to drive the typewriter effect. `AIProvider.stream_text` does
   real token streaming and is available for free-form text.
-- **Tables are created with `create_all`.** Alembic is installed but no migrations are
-  authored yet; generate them before the first deploy.
-- **Redis is provisioned but unused.** It is there for the session cache and Celery queue
-  described in the roadmap.
+- **Tables are created with `create_all`.** There is no migration tool wired up yet;
+  add one before the first deploy that has to preserve data.
 - **`planned_questions` is a budget, not a guarantee** — follow-ups and hints are extra
   turns on top of it.
 
